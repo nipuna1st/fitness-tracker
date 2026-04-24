@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Weight Tracker</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Weight">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Fitness Tracker</h1>
+            <p class="subtitle">Daily Weight Logs</p>
+        </header>
+
+        <section class="input-section glass-panel">
+            <form id="weight-form">
+                <div class="input-group">
+                    <input type="number" id="weight-input" step="0.1" required placeholder="0.0">
+                    <span class="unit">kg</span>
+                </div>
+                <div class="input-group date-group">
+                    <input type="date" id="date-input" required>
+                </div>
+                <button type="submit" class="btn-primary">Log Weight</button>
+            </form>
+        </section>
+
+        <section class="stats-section">
+            <div class="stat-card glass-panel">
+                <h3>7-Day Avg</h3>
+                <p class="stat-value" id="weekly-avg">-- kg</p>
+            </div>
+            <div class="stat-card glass-panel">
+                <h3>Overall Avg</h3>
+                <p class="stat-value" id="overall-avg">-- kg</p>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <h2>Recent Logs</h2>
+            <div class="history-list" id="history-list">
+                <!-- Items will be injected here -->
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
