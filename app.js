@@ -3,15 +3,15 @@
 
   // ─── Constants ──────────────────────────────────────────────────────────────
   const STORAGE_KEY = 'weightLogs';
-  const MAX_HISTORY = 60; // max entries to keep
+  const MAX_HISTORY = 360; // max entries to keep
 
   // ─── DOM refs ───────────────────────────────────────────────────────────────
-  const form        = document.getElementById('weight-form');
+  const form = document.getElementById('weight-form');
   const weightInput = document.getElementById('weight-input');
-  const dateInput   = document.getElementById('date-input');
+  const dateInput = document.getElementById('date-input');
   const historyList = document.getElementById('history-list');
-  const weeklyAvg   = document.getElementById('weekly-avg');
-  const overallAvg  = document.getElementById('overall-avg');
+  const weeklyAvg = document.getElementById('weekly-avg');
+  const overallAvg = document.getElementById('overall-avg');
 
   // ─── Data layer ─────────────────────────────────────────────────────────────
   function loadLogs() {
@@ -30,18 +30,18 @@
   function computeStats(logs) {
     if (!logs.length) return { weekly: null, overall: null };
 
-    const sorted  = [...logs].sort((a, b) => b.date.localeCompare(a.date));
+    const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
     const sevenKey = sevenDaysAgo.toISOString().slice(0, 10);
 
-    const weeklyLogs  = sorted.filter(l => l.date >= sevenKey);
-    const weeklySum   = weeklyLogs.reduce((s, l) => s + l.weight, 0);
-    const overallSum  = logs.reduce((s, l) => s + l.weight, 0);
+    const weeklyLogs = sorted.filter(l => l.date >= sevenKey);
+    const weeklySum = weeklyLogs.reduce((s, l) => s + l.weight, 0);
+    const overallSum = logs.reduce((s, l) => s + l.weight, 0);
 
     return {
-      weekly:  weeklyLogs.length ? (weeklySum  / weeklyLogs.length) : null,
-      overall: logs.length       ? (overallSum / logs.length)       : null,
+      weekly: weeklyLogs.length ? (weeklySum / weeklyLogs.length) : null,
+      overall: logs.length ? (overallSum / logs.length) : null,
     };
   }
 
@@ -54,8 +54,8 @@
 
   function renderStats(logs) {
     const { weekly, overall } = computeStats(logs);
-    weeklyAvg.textContent  = weekly  != null ? `${weekly.toFixed(1)} kg`  : '-- kg';
-    overallAvg.textContent = overall != null ? `${overall.toFixed(1)} kg` : '-- kg';
+    weeklyAvg.textContent = weekly != null ? `${Math.round(weekly * 100) / 100} kg` : '-- kg';
+    overallAvg.textContent = overall != null ? `${Math.round(overall * 100) / 100} kg` : '-- kg';
   }
 
   function renderHistory(logs) {
@@ -76,9 +76,10 @@
       let deltaHtml = '';
       if (next) {
         const delta = entry.weight - next.weight;
-        const sign  = delta >= 0 ? '+' : '';
-        const cls   = delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : 'delta-neutral';
-        deltaHtml = `<span class="delta ${cls}">${sign}${delta.toFixed(1)}</span>`;
+        const sign = delta >= 0 ? '+' : '';
+        const cls = delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : 'delta-neutral';
+        const roundedDelta = Math.round(delta * 100) / 100;
+        deltaHtml = `<span class="delta ${cls}">${sign}${roundedDelta}</span>`;
       }
 
       return `
@@ -88,7 +89,7 @@
             ${deltaHtml}
           </div>
           <div class="history-right">
-            <span class="history-weight">${entry.weight.toFixed(1)} kg</span>
+            <span class="history-weight">${entry.weight} kg</span>
             <button class="delete-btn" aria-label="Delete entry" data-date="${entry.date}">×</button>
           </div>
         </div>`;
@@ -106,7 +107,7 @@
     e.preventDefault();
 
     const weight = parseFloat(weightInput.value);
-    const date   = dateInput.value;
+    const date = dateInput.value;
 
     if (!weight || weight <= 0 || weight > 500) return;
     if (!date) return;
@@ -153,8 +154,8 @@
     const item = btn.closest('.history-item');
     if (item) {
       item.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-      item.style.opacity    = '0';
-      item.style.transform  = 'translateX(20px)';
+      item.style.opacity = '0';
+      item.style.transform = 'translateX(20px)';
       setTimeout(render, 260);
     } else {
       render();
@@ -167,7 +168,7 @@
 
   // Register service worker for PWA offline support
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {/* silent */});
+    navigator.serviceWorker.register('sw.js').catch(() => {/* silent */ });
   }
 
   render();
